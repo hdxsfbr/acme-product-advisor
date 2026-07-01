@@ -1,0 +1,39 @@
+[project]
+name = "acme-product-advisor-api"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "alembic>=1.13",
+  "beautifulsoup4>=4.12",
+  "email-validator>=2.2",
+  "fastapi>=0.115",
+  "httpx>=0.27",
+  "openai>=1.50",
+  "pgvector>=0.3",
+  "psycopg[binary]>=3.2",
+  "pydantic-settings>=2.5",
+  "redis>=5.0",
+  "requests>=2.32",
+  "rq>=2.0",
+  "sqlalchemy>=2.0",
+  "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.7"]
+# Real Vertex AI / Claude clients. Not needed for CI or the MOCK_LLM path; install with
+# `pip install .[gcp]` for deployment. Stream clients import these lazily so the base install
+# (and mock/test path) never requires them.
+gcp = [
+  "google-cloud-aiplatform>=1.60",       # Vertex AI embeddings (Stream A)
+  "google-cloud-discoveryengine>=0.12",  # Vertex AI Ranking API / reranker (Stream A)
+  "google-genai>=1.0",                   # Gemini on Vertex (interim generation provider)
+  "anthropic[vertex]>=0.40",             # Claude on Vertex AI Model Garden (Stream C)
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
